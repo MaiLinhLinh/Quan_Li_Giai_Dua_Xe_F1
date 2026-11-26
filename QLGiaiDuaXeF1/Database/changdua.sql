@@ -172,3 +172,90 @@ INNER JOIN tblMuaGiai mg ON cd.muaGiaiId = mg.id
 WHERE mg.tenMuaGiai = N'Mùa giải F1 2026'
 ORDER BY cd.thoiGianToChuc;
 GO
+
+/*
+   KHỐI BỔ SUNG: chỉ cần bôi đen và chạy riêng khối này trong SSMS.
+   Dùng để thêm hai chặng đã diễn ra phục vụ demo Module 3.
+*/
+USE GiaiDuaDB;
+GO
+
+DECLARE @muaGiaiBoSungId INT;
+
+SELECT @muaGiaiBoSungId = id
+FROM tblMuaGiai
+WHERE tenMuaGiai = N'Mùa giải F1 2026';
+
+IF @muaGiaiBoSungId IS NULL
+BEGIN
+    THROW 50004, N'Chưa có Mùa giải F1 2026.', 1;
+END
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM tblChangDua
+    WHERE tenChangDua = N'Melbourne'
+      AND muaGiaiId = @muaGiaiBoSungId
+)
+BEGIN
+    INSERT INTO tblChangDua(
+        tenChangDua,
+        soVongDua,
+        diaDiem,
+        thoiGianToChuc,
+        ngayBatDauDangKi,
+        ngayHetHanDangKi,
+        tienThuongCoSo,
+        muaGiaiId
+    )
+    VALUES (
+        N'Melbourne',
+        58,
+        N'Melbourne, Australia',
+        '2026-03-15',
+        '2026-01-10',
+        '2026-02-28',
+        1000000,
+        @muaGiaiBoSungId
+    );
+END
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM tblChangDua
+    WHERE tenChangDua = N'Shanghai'
+      AND muaGiaiId = @muaGiaiBoSungId
+)
+BEGIN
+    INSERT INTO tblChangDua(
+        tenChangDua,
+        soVongDua,
+        diaDiem,
+        thoiGianToChuc,
+        ngayBatDauDangKi,
+        ngayHetHanDangKi,
+        tienThuongCoSo,
+        muaGiaiId
+    )
+    VALUES (
+        N'Shanghai',
+        56,
+        N'Shanghai, Trung Quốc',
+        '2026-04-12',
+        '2026-02-01',
+        '2026-03-28',
+        1050000,
+        @muaGiaiBoSungId
+    );
+END
+GO
+
+SELECT id, tenChangDua, thoiGianToChuc
+FROM tblChangDua
+WHERE muaGiaiId = (
+    SELECT id
+    FROM tblMuaGiai
+    WHERE tenMuaGiai = N'Mùa giải F1 2026'
+)
+ORDER BY thoiGianToChuc;
+GO

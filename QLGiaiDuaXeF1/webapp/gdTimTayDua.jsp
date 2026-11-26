@@ -10,6 +10,14 @@
     try { danhSach = tuKhoa.trim().isEmpty() ? new ArrayList<TayDua>() : new TayDuaDAO().timTayDua(tuKhoa); }
     catch (Exception e) { e.printStackTrace(); if (loi == null || loi.isEmpty()) loi = "Không tải được danh sách tay đua. Vui lòng kiểm tra kết nối cơ sở dữ liệu."; }
     String msg = request.getParameter("msg");
+    String tenTayDuaMoi = (String) session.getAttribute("module1AddedDriverName");
+    String tenDangNhapMoi = (String) session.getAttribute("module1AddedUsername");
+    String matKhauMoi = (String) session.getAttribute("module1AddedPassword");
+    if ("added".equals(msg)) {
+        session.removeAttribute("module1AddedDriverName");
+        session.removeAttribute("module1AddedUsername");
+        session.removeAttribute("module1AddedPassword");
+    }
     request.setAttribute("pageTitle", "Quản lý thông tin tay đua");
 %>
 <%@ include file="/WEB-INF/jspf/header.jspf" %>
@@ -19,7 +27,7 @@
     <div><p class="page-kicker">Chức năng 1</p><h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">Quản lý thông tin tay đua</h1><p class="mt-2 text-slate-500">Tìm kiếm theo họ tên hoặc số hiệu; thêm mới tay đua theo yêu cầu của Ban tổ chức.</p></div>
     <a href="<%= ctx %>/gdThemTayDua.jsp" class="action-control inline-flex items-center px-4 py-2.5 text-sm shadow-sm">+ Thêm tay đua mới</a>
 </section>
-<% if ("added".equals(msg)) { %><div class="mb-6 rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Thêm tay đua mới thành công.</div><% } %>
+<% if ("added".equals(msg)) { %><div class="mb-6 rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Thêm tay đua <strong><%= HtmlUtil.escape(tenTayDuaMoi) %></strong> thành công. Tài khoản đăng nhập: <strong><%= HtmlUtil.escape(tenDangNhapMoi) %></strong> · Mật khẩu mặc định: <strong><%= HtmlUtil.escape(matKhauMoi) %></strong>.</div><% } %>
 <% if (loi != null && !loi.isEmpty()) { %><div class="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"><%= HtmlUtil.escape(loi) %></div><% } %>
 
 <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">

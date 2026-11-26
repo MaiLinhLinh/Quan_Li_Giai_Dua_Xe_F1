@@ -33,6 +33,10 @@
                 thongBaoLoi = "Số hiệu tay đua đã tồn tại, vui lòng nhập lại.";
             } else {
                 if (dao.themTayDua(td)) {
+                    // Thông tin tài khoản chỉ dùng để hiển thị một lần sau khi tạo thành công.
+                    session.setAttribute("module1AddedDriverName", td.getHoTen());
+                    session.setAttribute("module1AddedUsername", "taydua_" + td.getSoHieuTayDua());
+                    session.setAttribute("module1AddedPassword", TayDuaDAO.MAT_KHAU_MAC_DINH);
                     response.sendRedirect(ctx + "/gdTimTayDua.jsp?msg=added");
                     return;
                 }

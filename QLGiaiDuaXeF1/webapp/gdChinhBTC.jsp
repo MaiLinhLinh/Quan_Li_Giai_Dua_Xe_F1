@@ -64,10 +64,10 @@
                class="action-control block w-full px-4 py-3 text-center text-sm shadow-sm">
                 Đăng kí tay đua vào chặng đua
             </a>
-            <button type="button" disabled title="Thuộc module tiếp theo, chưa triển khai trong module M1"
-                    class="w-full py-3 px-4 rounded-lg bg-slate-200 text-slate-500 font-semibold text-sm cursor-not-allowed text-center">
+            <a href="<%= ctx %>/gdChonMuaGiai.jsp"
+               class="action-control block w-full px-4 py-3 text-center text-sm shadow-sm">
                 Xem bảng xếp hạng tay đua
-            </button>
+            </a>
         </div>
     </div>
 </div>

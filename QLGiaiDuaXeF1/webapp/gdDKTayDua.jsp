@@ -90,7 +90,7 @@
         </div>
         <p class="mt-4 text-sm text-slate-500">Hệ thống sẽ thay thế đăng kí cũ của riêng đội này tại chặng đang chọn.</p>
         <div class="mt-5 flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <a href="<%= ctx %>/gdTimMuaGiai.jsp" class="action-control inline-flex justify-center px-4 py-2.5 text-sm">Quay lại</a>
+            <a href="<%= ctx %>/gdTimDoiDua.jsp?changDuaId=<%= changDua.getId() %>" class="action-control inline-flex justify-center px-4 py-2.5 text-sm">Quay lại</a>
             <button type="submit" class="action-control px-6 py-2.5 text-sm shadow-sm">Lưu đăng kí</button>
         </div>
     </form>
